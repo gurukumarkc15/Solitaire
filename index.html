@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solitaire</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="icons/icon-card.png">
+</head>
+<body>
+
+<header class="header">
+    <div class="controls">
+        <button onclick="newGame()">New Game</button>
+        <button onclick="undoMove()">Undo</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <span class="stat-label">Time</span>
+            <div id="timer">00:00</div>
+        </div>
+        <div class="stat-box">
+            <span class="stat-label">Moves</span>
+            <div id="moves">0</div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="top-area">
+        <div class="stock-waste">
+            <div id="stock" class="pile"></div>
+            <div id="waste" class="pile"></div>
+        </div>
+
+        <div class="foundations">
+            <div id="spades" class="foundation">♠</div>
+            <div id="hearts" class="foundation">♥</div>
+            <div id="diamonds" class="foundation">♦</div>
+            <div id="clubs" class="foundation">♣</div>
+        </div>
+    </div>
+
+    <div id="tableau" class="tableau"></div>
+</main>
+
+<div id="winOverlay" class="overlay">
+    <div class="modal">
+        <div class="win-icon">🏆</div>
+        <h2>Victory!</h2>
+        <p>Congratulations! You've successfully cleared the board.</p>
+        <div id="finalStats" style="margin-bottom: 20px; font-weight: bold;"></div>
+        <button onclick="newGame()">Play Again</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

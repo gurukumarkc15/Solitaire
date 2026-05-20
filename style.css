@@ -1,0 +1,246 @@
+/* styles */
+/* root is html element. You can use the variable names for the values*/
+:root {
+    --felt-green: #076324;
+    --felt-shadow: #054a1a;
+    --card-width: 100px;
+    --card-height: 145px;
+    --card-radius: 8px;
+    --accent: #ffd700;
+}
+
+/*Responsive design If card width is less than or equal to 800px. set the card dimensions*/
+@media (max-width: 800px) {
+    :root {
+        --card-width: 11vw;
+        --card-height: 16vw;
+    }
+}
+/*apply to all. box-sizing means width and height. border-box means width=content+padding+border*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--felt-green);
+    background-image: radial-gradient(circle, var(--felt-green) 0%, var(--felt-shadow) 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Header & HUD */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+}
+
+button {
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: white;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.stats {
+    display: flex;
+    gap: 25px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px black;
+}
+
+.stat-box {
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    display: block;
+}
+
+/* Layout */
+.top-area {
+    display: flex;
+    padding: 30px;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.stock-waste {
+    display: flex;
+    gap: 20px;
+}
+
+.foundations {
+    display: flex;
+    gap: 15px;
+}
+
+.pile, .foundation {
+    width: var(--card-width);
+    height: var(--card-height);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--card-radius);
+    background: rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: rgba(255, 255, 255, 0.2);
+    position: relative;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.2); /*inset: inside shadow*/
+}
+
+.tableau {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 30px 100px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    flex-grow: 1;
+}
+
+.column {
+    width: var(--card-width);
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cards */
+.card {
+    width: var(--card-width);
+    height: var(--card-height);
+    margin-top: -115px; /* Stack depth for desktop */
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--card-radius);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    user-select: none;
+    background-color: white; /* Fallback */
+    border: 1px solid #ddd;
+}
+
+@media (max-width: 800px) {
+    .card {
+        margin-top: -13vw;
+    }
+}
+
+.card:first-child {
+    margin-top: 0;
+}
+
+.card[draggable="true"]:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+    z-index: 100;
+}
+
+/*Both class card and class dragging*/
+.card.dragging {
+    opacity: 0.5;
+    transform: scale(1.05);
+}
+/*card inside foundation and card inside pile. Descendant*/
+.foundation .card, .pile .card {
+    margin-top: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Overlays */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    background: white;
+    color: #333;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal h2 {
+    margin-bottom: 20px;
+    color: var(--felt-green);
+    font-size: 28px;
+}
+
+.modal p {
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.modal button {
+    background: var(--felt-green);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+.win-icon {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
